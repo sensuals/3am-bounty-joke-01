@@ -21,14 +21,18 @@ ENTRY = (
 OUTPUT = Path("/output/entry.txt")
 
 
-def main() -> None:
+def validated_entry() -> str:
     text = ENTRY.strip()
     if not 1 <= len(text) <= 140:
         raise ValueError("entry must be 1 to 140 characters")
-    if "\n" in text:
+    if "\n" in text or "\r" in text:
         raise ValueError("entry must be one line")
+    return text
+
+
+def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(text, encoding="utf-8")
+    OUTPUT.write_text(validated_entry(), encoding="utf-8")
 
 
 if __name__ == "__main__":
