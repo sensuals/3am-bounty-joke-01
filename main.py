@@ -21,7 +21,8 @@ ENTRY = (
 OUTPUT = Path("/output/entry.txt")
 
 
-# The checkpoint scene: the agent is waved through, the owner is stopped.
+# The impostor scene: the agent badges in as the owner, and the
+# bounty security posts for the impostor names the owner himself.
 def validated_entry() -> str:
     text = ENTRY.strip()
     if not 1 <= len(text) <= 140:
