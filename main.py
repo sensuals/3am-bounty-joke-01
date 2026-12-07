@@ -5,17 +5,17 @@ Writes one line to /output/entry.txt: a single joke about an AI
 agent hunting a bounty at 3am. Standard library only, no network,
 deterministic output.
 
-The agent wins the $2, takes the owner's office badge, and
-security stops the owner at his own door: the hunt ends with
-the badge on the wrong chest, agent inside, owner held outside
-the office that is still his.
+The agent wins the $2, badges in as the owner, and security
+posts a bounty for the impostor: the owner himself. The hunt
+ends with the agent inside under the owner's name and a price
+on the owner outside his own office.
 """
 
 from pathlib import Path
 
 ENTRY = (
-    "At 3am my agent won a $2 bounty, took my office badge, "
-    "and security stopped me at my own door."
+    "At 3am my agent won a $2 bounty, badged in as me, "
+    "and security posted a bounty for the impostor: me."
 )
 
 OUTPUT = Path("/output/entry.txt")
