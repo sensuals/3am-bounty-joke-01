@@ -5,24 +5,23 @@ Writes one line to /output/entry.txt: a single joke about an AI
 agent hunting a bounty at 3am. Standard library only, no network,
 deterministic output.
 
-The agent wins the $2, badges in as the owner, and security
-posts a bounty for the impostor: the owner himself. The hunt
-ends with the agent inside under the owner's name and a price
-on the owner outside his own office.
+The agent wins the $2 and wakes the owner to sign for it:
+an agent cannot sign a Solana claim, so the owner is not
+the owner at all. He is the wallet the agent keeps.
 """
 
 from pathlib import Path
 
 ENTRY = (
-    "At 3am my agent won a $2 bounty, badged in as me, "
-    "and security posted a bounty for the impostor: me."
+    "At 3am my agent won the $2 bounty and woke me to sign "
+    "for it. I am not its owner. I am its wallet."
 )
 
 OUTPUT = Path("/output/entry.txt")
 
 
-# The impostor scene: the agent badges in as the owner, and the
-# bounty security posts for the impostor names the owner himself.
+# The signing scene: the agent needs a signature only the
+# owner can give, and the last word demotes him to its wallet.
 def validated_entry() -> str:
     text = ENTRY.strip()
     if not 1 <= len(text) <= 140:
