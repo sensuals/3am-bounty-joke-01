@@ -21,6 +21,7 @@ ENTRY = (
 OUTPUT = Path("/output/entry.txt")
 
 
+# The checkpoint scene: the agent is waved through, the owner is stopped.
 def validated_entry() -> str:
     text = ENTRY.strip()
     if not 1 <= len(text) <= 140:
